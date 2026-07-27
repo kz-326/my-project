@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="楽器店英会話">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="manifest" href="/manifest.json">
+  <title>楽器店英会話</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>🎸 楽器店英会話</h1>
+  </header>
+
+  <main class="tab-content">
+
+    <!-- 会話練習タブ -->
+    <section id="tab-conversation" class="tab-panel active">
+      <div class="scenario-bar">
+        <select id="scenario-select"></select>
+        <button class="btn-reset" id="btn-reset">リセット</button>
+      </div>
+      <div id="chat-messages" class="chat-messages"></div>
+      <div class="chat-input-area">
+        <button class="btn-mic" id="btn-mic" title="マイクで話す">🎤</button>
+        <div class="text-input-wrap">
+          <input type="text" id="text-input" placeholder="英語でタイプ..." autocomplete="off" autocorrect="off" spellcheck="false">
+        </div>
+        <button class="btn-send" id="btn-send">➤</button>
+      </div>
+    </section>
+
+    <!-- フレーズ集タブ -->
+    <section id="tab-phrases" class="tab-panel">
+      <div class="phrases-toolbar">
+        <select id="category-filter"></select>
+        <button class="btn-add" id="add-phrase-btn">+ 追加</button>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="phrase-search" placeholder="🔍 フレーズを検索..." autocomplete="off">
+      </div>
+      <div id="phrases-list" class="phrases-list"></div>
+    </section>
+
+    <!-- 設定タブ -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="settings-list">
+
+        <div class="settings-section">
+          <h2>Gemini API キー</h2>
+          <div class="settings-row">
+            <label>Google AI Studio で無料取得できます</label>
+            <div class="api-key-row">
+              <input type="password" id="api-key-input" placeholder="AIza..." autocomplete="off" spellcheck="false">
+              <button class="btn-reset" id="btn-toggle-key">表示</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h2>音声設定</h2>
+          <div class="settings-row">
+            <label>読み上げ音声</label>
+            <select id="voice-select"></select>
+          </div>
+          <div class="settings-row">
+            <label>読み上げ速度</label>
+            <input type="range" id="speech-rate" min="0.5" max="2.0" step="0.1" value="1.0">
+            <div class="range-val" id="speech-rate-val">1.0</div>
+          </div>
+          <div class="settings-row">
+            <label>ピッチ</label>
+            <input type="range" id="speech-pitch" min="0.5" max="2.0" step="0.1" value="1.0">
+            <div class="range-val" id="speech-pitch-val">1.0</div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h2>その他</h2>
+          <div class="settings-row">
+            <label style="font-size:12px;color:var(--text-muted)">
+              データはこの端末のみに保存されます。<br>
+              Gemini API 無料枠: 1日1,500リクエストまで。
+            </label>
+          </div>
+        </div>
+
+        <button class="btn-save" id="btn-save-settings">設定を保存</button>
+        <div class="save-status" id="save-status"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- フレーズ追加・編集モーダル -->
+  <div class="modal-overlay" id="phrase-modal">
+    <div class="modal">
+      <h2 id="modal-title">フレーズを追加</h2>
+      <div>
+        <label>英語</label>
+        <textarea id="modal-en" placeholder="English phrase..."></textarea>
+      </div>
+      <div>
+        <label>日本語（メモ）</label>
+        <input type="text" id="modal-ja" placeholder="日本語訳・メモ">
+      </div>
+      <div>
+        <label>カテゴリ</label>
+        <select id="modal-cat"></select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="modal-cancel">キャンセル</button>
+        <button class="btn-confirm" id="modal-save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div class="toast" id="toast"></div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="conversation">💬<span>会話練習</span></button>
+    <button class="nav-btn" data-tab="phrases">📚<span>フレーズ集</span></button>
+    <button class="nav-btn" data-tab="settings">⚙️<span>設定</span></button>
+  </nav>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
